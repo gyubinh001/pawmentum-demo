@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sponsor view · Pawmentum</title>
+  <meta name="description" content="Pawmentum sponsor dashboard (mock): Boop Pot, verified vs rejected boops, allocation by verified boops × long-wait risk.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="sponsor">
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../">🐾 Paw<span>mentum</span></a>
+    <nav class="nav-links">
+      <a href="../board/">The Wait List</a>
+      <a href="../analyze/">Start a clock</a>
+      <a href="../sponsor/" class="active">Sponsor view</a>
+      <a href="../method/">Method</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <span class="sim-badge" title="Payments, sponsors and boop pots in this prototype are simulated">DEMO · PAYMENTS SIMULATED</span>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero" style="padding-bottom:8px">
+    <span class="eyebrow">Sponsor view · simulation</span>
+    <h1>Sponsor dashboard <span class="small muted" style="font-weight:500">(mock)</span></h1>
+    <p class="lede">A local pet clinic puts RM into the <b>Boop Pot</b>. Every <b>verified</b> boop from the
+      community is converted into days of care — and the pot is allocated to the pets with the longest
+      predicted clocks. Scripted traffic is caught by the Trust Score and never touches the pot.</p>
+  </section>
+  <div id="sponsor-root"></div>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <b>Pawmentum</b> — static browser demo for <b>PetFinder.my · AI Fur Good</b> (Kaggle).<br>
+      Demo profiles &amp; photos: PetFinder.my Adoption Prediction starter dataset (Kaggle) — used for hackathon demonstration only.
+      All payments, sponsors and boop pots are <b>simulated</b>; no live PetFinder.my data was requested.<br>
+      The trained model is exported to JSON and runs in your browser — no server, no API calls. Demo state lives in your browser only (localStorage).
+    </div>
+    <div>
+      Model: HistGradientBoosting · rescuer-grouped 5-fold CV · runs in your browser, $0 inference.<br>
+      <button class="btn btn-ghost btn-sm" type="button" id="reset-demo" style="margin-top:8px">Reset demo state</button>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

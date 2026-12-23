@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Wait List · Pawmentum</title>
+  <meta name="description" content="The Wait List — 3,972 real PetFinder.my test profiles ranked by predicted long-wait risk. Every score is computed in your browser by the exported model.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="board">
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../">🐾 Paw<span>mentum</span></a>
+    <nav class="nav-links">
+      <a href="../board/" class="active">The Wait List</a>
+      <a href="../analyze/">Start a clock</a>
+      <a href="../sponsor/">Sponsor view</a>
+      <a href="../method/">Method</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <span class="sim-badge" title="Payments, sponsors and boop pots in this prototype are simulated">DEMO · PAYMENTS SIMULATED</span>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero" style="padding-bottom:10px">
+    <span class="eyebrow">The Wait List</span>
+    <h1>Longest clocks first</h1>
+    <p class="lede">Every card is a real, unlabelled profile from the PetFinder.my starter dataset's
+      test split (3,972 pets), scored by the same model as the notebook. Sorted by predicted
+      <b>long-wait risk</b> — the pets most likely to still be waiting in 31 days.</p>
+    <div class="filter-row">
+      <div class="cta-row" id="board-filters" style="margin-top:0">
+        <button class="btn btn-sm btn-primary" type="button" data-species="all">All</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-species="dog">🐶 Dogs</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-species="cat">🐱 Cats</button>
+      </div>
+      <input id="board-search" type="search" placeholder="Search name, breed, state or PetID…" aria-label="Search the Wait List">
+      <a class="btn btn-sm btn-ghost" href="../analyze/">+ Add a pet</a>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="pet-grid" id="board-grid"></div>
+    <div class="pager" id="board-pager"></div>
+    <p class="small muted" id="board-info" style="margin-top:8px"></p>
+    <p class="small muted">The 15 profiles with photos are the demo cards seeded into the prototype; every other card is a scored test profile you can still open and cover a day for. For the full scored table see <span class="kbd">artifacts/test_scored.csv</span>.</p>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <b>Pawmentum</b> — static browser demo for <b>PetFinder.my · AI Fur Good</b> (Kaggle).<br>
+      Demo profiles &amp; photos: PetFinder.my Adoption Prediction starter dataset (Kaggle) — used for hackathon demonstration only.
+      All payments, sponsors and boop pots are <b>simulated</b>; no live PetFinder.my data was requested.<br>
+      The trained model is exported to JSON and runs in your browser — no server, no API calls. Demo state lives in your browser only (localStorage).
+    </div>
+    <div>
+      Model: HistGradientBoosting · rescuer-grouped 5-fold CV · runs in your browser, $0 inference.<br>
+      <button class="btn btn-ghost btn-sm" type="button" id="reset-demo" style="margin-top:8px">Reset demo state</button>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

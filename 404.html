@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pawmentum</title>
+  <script>
+    // GitHub Pages 404 fallback: pretty URLs like  .../pet/9c4ce554b  redirect to  .../pet/?id=9c4ce554b
+    (function () {
+      var m = location.pathname.match(/^(.*\/)pet\/([^\/]+)\/?$/);
+      if (m) {
+        var extra = location.search ? '&' + location.search.slice(1) : '';
+        location.replace(m[1] + 'pet/?id=' + encodeURIComponent(decodeURIComponent(m[2])) + extra + location.hash);
+        return;
+      }
+      var root = location.pathname.replace(/[^\/]*$/, '');
+      location.replace(root || '/');
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting… <a href="./">Pawmentum home</a></p>
+</body>
+</html>

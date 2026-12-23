@@ -1,0 +1,119 @@
+{
+ "generated_at": "2026-12-23 06:34:18",
+ "engine": "plain-JS tree traversal over exported sklearn HistGradientBoostingClassifier trees",
+ "parity": {
+  "test_rows": 3972,
+  "clf5_max_abs_prob_diff_vs_sklearn": 6.106226635438361e-16,
+  "long_max_abs_prob_diff_vs_sklearn": 3.3306690738754696e-16,
+  "wait_index_max_abs_diff_days_vs_sklearn": 7.105427357601002e-14,
+  "pred_class_match_rate_vs_sklearn": 1.0,
+  "synthetic_form_profiles": 120,
+  "synthetic_clf5_max_abs_prob_diff": 3.3306690738754696e-16,
+  "synthetic_long_max_abs_prob_diff": 2.220446049250313e-16,
+  "vs_artifacts_test_scored_csv_rounded": {
+   "p5_max_abs_diff": 0.0,
+   "p_long_max_abs_diff": 0.0,
+   "wait_index_max_abs_diff": 0.0
+  },
+  "boop_trust_max_abs_diff": 5.551115123125783e-17,
+  "threshold": 1e-09,
+  "pass": true
+ },
+ "bella": {
+  "p_long": 0.8228,
+  "p_long_pct": 82,
+  "wait_index": 99.1,
+  "wait_days_display": 99,
+  "probabilities": [
+   0.0083,
+   0.0473,
+   0.0846,
+   0.0973,
+   0.7625
+  ],
+  "fixlist": [
+   {
+    "label": "Add 2 more photos",
+    "delta_risk": -0.1265,
+    "delta_wait": -24.2,
+    "new_risk": 0.6963,
+    "new_wait": 74.9
+   },
+   {
+    "label": "Add a ~240-character description",
+    "delta_risk": -0.082,
+    "delta_wait": -13.2,
+    "new_risk": 0.7408,
+    "new_wait": 85.9
+   }
+  ],
+  "engine_vs_sklearn_max_abs_diff": 4.163336342344337e-17
+ },
+ "botwave": {
+  "n": 25,
+  "seed": 20261223,
+  "accepted": 0,
+  "rejected": 25,
+  "trust_values": [
+   0.0286,
+   0.0432,
+   0.0006,
+   0.0021,
+   0.0253,
+   0.0324,
+   0.0151,
+   0.0367,
+   0.0044,
+   0.0187,
+   0.0006,
+   0.0367,
+   0.0007,
+   0.0043,
+   0.0114,
+   0.0019,
+   0.0106,
+   0.0546,
+   0.0244,
+   0.01,
+   0.0124,
+   0.0064,
+   0.0022,
+   0.0099,
+   0.0033
+  ]
+ },
+ "model_size": {
+  "clf5_nodes": 21013,
+  "long_nodes": 7381,
+  "trees_total": 466,
+  "bitsets_unique": 2296
+ },
+ "onnx_attempt": {
+  "tool": "skl2onnx 1.21.0 + onnx 1.24.0 + onnxruntime 1.31.1 (installed locally from PyPI, zero cost)",
+  "result": "REJECTED — not numerically faithful",
+  "detail": "skl2onnx converts HistGradientBoostingClassifier into one TreeEnsembleClassifier node and encodes every categorical split as a single BRANCH_LEQ threshold. clf5 has 5,729 categorical split nodes (long head: 2,052).",
+  "clf5_max_abs_prob_diff_vs_sklearn_on_3972_test_rows": 0.6993,
+  "clf5_mean_abs_prob_diff": 0.075,
+  "long_max_abs_prob_diff": 0.7229,
+  "decision": "export the exact trees to JSON and traverse them in plain JavaScript; no onnxruntime-web dependency"
+ },
+ "build_seconds": 6.1,
+ "files": {
+  "model.json": {
+   "bytes": 897579,
+   "gzip_bytes": 264094
+  },
+  "meta.json": {
+   "bytes": 20798,
+   "gzip_bytes": 6838
+  },
+  "board.json": {
+   "bytes": 486330,
+   "gzip_bytes": 134649
+  },
+  "parity_sample.json": {
+   "bytes": 81086,
+   "gzip_bytes": 24098
+  }
+ }
+}

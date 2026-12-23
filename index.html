@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pawmentum · Every pet is on a clock</title>
+  <meta name="description" content="Pawmentum — Every pet is on a clock. PetFinder.my · AI Fur Good prototype: a wait-clock model, cover-a-day, free boops with a Trust Score, and a Fix List. Runs entirely in your browser; payments simulated.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="home">
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="./">🐾 Paw<span>mentum</span></a>
+    <nav class="nav-links">
+      <a href="board/">The Wait List</a>
+      <a href="analyze/">Start a clock</a>
+      <a href="sponsor/">Sponsor view</a>
+      <a href="method/">Method</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <span class="sim-badge" title="Payments, sponsors and boop pots in this prototype are simulated">DEMO · PAYMENTS SIMULATED</span>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">PetFinder.my · AI Fur Good · static browser demo</span>
+        <h1>Every pet is on a clock.<br>Pawmentum makes the wait fundable.</h1>
+        <p class="lede">
+          A rescue pet's wait is counted in days — and every day costs food, shelter and vet care.
+          We trained a model on <b>14,993 real PetFinder.my profiles</b> to estimate how long a pet will wait,
+          turn that estimate into a concrete <b>Wait Clock</b>, and let anyone <b>cover a single day</b> (RM 5)
+          or <b>boop for free</b> while sponsors fund the pot.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="analyze/">Start a pet's clock →</a>
+          <a class="btn btn-ghost" href="board/">See the Wait List</a>
+          <a class="btn btn-ghost" href="method/">How the model works</a>
+        </div>
+        <p class="small muted" style="margin-top:14px"><span class="engine-pill">no server · the trained model runs in your browser</span></p>
+      </div>
+      <a class="hero-card" id="home-hero-card" href="board/" style="text-decoration:none;color:inherit"></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="stats" id="home-stats"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>How Pawmentum works</h2>
+      <a class="small" href="method/">Model card &amp; validation →</a>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Clock it</h3>
+        <p>The model reads a pet's listing — age, breed, photos, health, fee, description — and returns a
+        <b>Wait Clock</b>: the probability it will wait 31+ days and an expected wait in days.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Cover a day</h3>
+        <p>Donors cover days of care at RM 5 per day. The model sets the goal: <b>days = predicted wait</b>.
+        100% goes to the rescuer. The clock shows exactly how many days are covered.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Boop for free</h3>
+        <p>One free tap per pet per day. Sponsors convert <b>verified</b> boops into days from the Boop Pot.
+        A Trust Score (AUC 0.93 on synthetic bot logs) filters scripted traffic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Today's longest clocks</h2>
+      <a class="small" href="board/">See the whole Wait List →</a>
+    </div>
+    <div class="pet-grid" id="home-longest"></div>
+    <p class="small muted" style="margin-top:12px">The top three of all 3,972 unlabelled test-split profiles, ranked by predicted long-wait risk and scored live in your browser.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Who pays, and how money reaches the rescuer</h2></div>
+    <div class="grid-3">
+      <div class="panel">
+        <h3>Pet lovers</h3>
+        <p class="small">"Cover a day" — RM 5 per day, right to the pet whose clock you see. You know exactly what your ringgit bought: <b>a day of food, shelter and vet care</b>.</p>
+      </div>
+      <div class="panel">
+        <h3>Sponsors</h3>
+        <p class="small">Local vet clinics, pet shops and CSR budgets fund the <b>Boop Pot</b>. Verified community boops convert to days; the pot is allocated to the longest predicted clocks. Sponsor logo &amp; a public verified-engagement report in return.</p>
+      </div>
+      <div class="panel">
+        <h3>Pet parents · Pawtner Pass</h3>
+        <p class="small">RM 8/month subscription: a Pawtner card for your own pet plus 1 auto-covered day each month for a long-clock pet — steady funding, not one-off charity.</p>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:12px">In this prototype the checkout, sponsor pot and Pawtner Pass are <b>simulated</b> (clearly labelled). Demo state (covered days, boops, pot) is kept in this browser's localStorage only.</p>
+  </section>
+
+  <section>
+    <div class="panel" style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <h3 style="margin-bottom:2px">Try it: score a pet in 10 seconds</h3>
+        <p class="small muted" style="margin:0">A pre-filled example profile is ready — hit <b>Start the wait clock</b> and watch the model's what-if list.</p>
+      </div>
+      <a class="btn btn-coral" href="analyze/">Open the clock form →</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <b>Pawmentum</b> — static browser demo for <b>PetFinder.my · AI Fur Good</b> (Kaggle).<br>
+      Demo profiles &amp; photos: PetFinder.my Adoption Prediction starter dataset (Kaggle) — used for hackathon demonstration only.
+      All payments, sponsors and boop pots are <b>simulated</b>; no live PetFinder.my data was requested.<br>
+      The trained model is exported to JSON and runs in your browser — no server, no API calls. Demo state lives in your browser only (localStorage).
+    </div>
+    <div>
+      Model: HistGradientBoosting · rescuer-grouped 5-fold CV · runs in your browser, $0 inference.<br>
+      <button class="btn btn-ghost btn-sm" type="button" id="reset-demo" style="margin-top:8px">Reset demo state</button>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

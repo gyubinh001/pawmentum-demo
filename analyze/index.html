@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start a pet's clock · Pawmentum</title>
+  <meta name="description" content="Fill in a rescue pet's listing; the Pawmentum model returns long-wait risk, expected wait in days, and a Fix List of what-if changes — computed in your browser.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="analyze">
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../">🐾 Paw<span>mentum</span></a>
+    <nav class="nav-links">
+      <a href="../board/">The Wait List</a>
+      <a href="../analyze/" class="active">Start a clock</a>
+      <a href="../sponsor/">Sponsor view</a>
+      <a href="../method/">Method</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <span class="sim-badge" title="Payments, sponsors and boop pots in this prototype are simulated">DEMO · PAYMENTS SIMULATED</span>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div id="analyze-form-view">
+    <section class="hero" style="padding-bottom:8px">
+      <span class="eyebrow">The Wait Clock</span>
+      <h1>Start a pet's clock</h1>
+      <p class="lede">Fill in a listing the way a rescuer would. The model returns the <b>long-wait risk</b>, an
+        <b>expected wait in days</b>, and a <b>Fix List</b> of what-if changes — learned from
+        14,993 real PetFinder.my profiles. The model runs in your browser: nothing leaves this device.</p>
+    </section>
+
+    <form class="panel profile-form" id="analyze-form" autocomplete="off">
+      <div class="field">
+        <label for="name">Pet name</label>
+        <input id="name" name="name" type="text" value="Bella" maxlength="30">
+      </div>
+      <div class="field">
+        <label for="type">Species</label>
+        <select id="type" name="type">
+          <option value="1">Dog</option>
+          <option value="2" selected>Cat</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="age">Age (months)</label>
+        <input id="age" name="age" type="number" min="0" max="300" value="10">
+      </div>
+
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="1">Male</option>
+          <option value="2" selected>Female</option>
+          <option value="3">Mixed group</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="breed1">Breed 1</label>
+        <select id="breed1" name="breed1"></select>
+      </div>
+      <div class="field">
+        <label for="breed2">Breed 2 <span class="form-note">(optional)</span></label>
+        <select id="breed2" name="breed2"></select>
+      </div>
+
+      <div class="field">
+        <label for="maturity">Size</label>
+        <select id="maturity" name="maturity">
+          <option value="1">Small</option>
+          <option value="2" selected>Medium</option>
+          <option value="3">Large</option>
+          <option value="4">Extra large</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fur">Fur length</label>
+        <select id="fur" name="fur">
+          <option value="1" selected>Short</option>
+          <option value="2">Medium</option>
+          <option value="3">Long</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="color1">Main colour</label>
+        <select id="color1" name="color1"></select>
+      </div>
+
+      <div class="field">
+        <label for="vaccinated">Vaccinated</label>
+        <select id="vaccinated" name="vaccinated">
+          <option value="1" selected>Yes</option>
+          <option value="2">No</option>
+          <option value="3">Not sure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dewormed">Dewormed</label>
+        <select id="dewormed" name="dewormed">
+          <option value="1" selected>Yes</option>
+          <option value="2">No</option>
+          <option value="3">Not sure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sterilized">Sterilized</label>
+        <select id="sterilized" name="sterilized">
+          <option value="1">Yes</option>
+          <option value="2" selected>No</option>
+          <option value="3">Not sure</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="health">Health</label>
+        <select id="health" name="health">
+          <option value="1" selected>Healthy</option>
+          <option value="2">Minor injury</option>
+          <option value="3">Serious injury</option>
+          <option value="4">Not sure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="quantity">Quantity</label>
+        <input id="quantity" name="quantity" type="number" min="1" max="20" value="1">
+      </div>
+      <div class="field">
+        <label for="fee">Adoption fee (RM)</label>
+        <input id="fee" name="fee" type="number" min="0" max="5000" value="0">
+      </div>
+
+      <div class="field">
+        <label for="state">State</label>
+        <select id="state" name="state"></select>
+      </div>
+      <div class="field">
+        <label for="photo_amt">Photos on listing</label>
+        <input id="photo_amt" name="photo_amt" type="number" min="0" max="30" value="0">
+      </div>
+      <div class="field">
+        <label for="video_amt">Videos on listing</label>
+        <input id="video_amt" name="video_amt" type="number" min="0" max="5" value="0">
+      </div>
+
+      <div class="field span-3">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" maxlength="2000">Bella is a gentle cat who loves sunbeams and quiet company.</textarea>
+      </div>
+
+      <div class="field span-3" style="flex-direction:row;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <span class="form-note">Nothing leaves this device. The model was validated with rescuer-grouped 5-fold CV on 14,993 labelled profiles.</span>
+        <button class="btn btn-primary" type="submit">Start the wait clock →</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="analyze-result-view" class="hidden">
+    <div id="analyze-result"></div>
+  </div>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <b>Pawmentum</b> — static browser demo for <b>PetFinder.my · AI Fur Good</b> (Kaggle).<br>
+      Demo profiles &amp; photos: PetFinder.my Adoption Prediction starter dataset (Kaggle) — used for hackathon demonstration only.
+      All payments, sponsors and boop pots are <b>simulated</b>; no live PetFinder.my data was requested.<br>
+      The trained model is exported to JSON and runs in your browser — no server, no API calls. Demo state lives in your browser only (localStorage).
+    </div>
+    <div>
+      Model: HistGradientBoosting · rescuer-grouped 5-fold CV · runs in your browser, $0 inference.<br>
+      <button class="btn btn-ghost btn-sm" type="button" id="reset-demo" style="margin-top:8px">Reset demo state</button>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
